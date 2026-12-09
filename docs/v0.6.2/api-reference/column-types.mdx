@@ -178,6 +178,7 @@ Column with predefined values. Supports both single-select and multi-select mode
 typeArguments: {
   values: SelectOption<string>[];
   multiple?: false;
+  allowOther?: boolean;  // Default: false
 }
 
 // Multi-select
@@ -224,3 +225,8 @@ export interface SelectOption<T> {
 ```
 
 For a CSV cell containing `"JavaScript, Python"`, the stored value will be `["js", "py"]`.
+
+**Other values:**
+- With `allowOther: true` on a single-select column, a value that isn't in `values` is kept as it is rather than flagged
+- The cell's dropdown offers what was typed as well as the listed options, so the list suggests values without limiting them
+- A value from the list is still mapped from its label to its value
